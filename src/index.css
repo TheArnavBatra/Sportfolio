@@ -284,6 +284,82 @@ button {
   border-radius: 16px;
   padding: 22px 24px;
   transition: border-color 0.15s ease, background 0.15s ease;
+  display: flex;
+  gap: 20px;
+  align-items: flex-start;
+}
+
+.news-image {
+  width: 168px;
+  height: 112px;
+  object-fit: cover;
+  border-radius: 10px;
+  flex-shrink: 0;
+  background: var(--border);
+}
+
+@media (max-width: 600px) {
+  .news-card {
+    flex-direction: column;
+  }
+  .news-image {
+    width: 100%;
+    height: 160px;
+  }
+}
+
+.news-body {
+  flex: 1;
+  min-width: 0;
+}
+
+/* ---------- Live status bar ---------- */
+
+.feed-status {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 16px;
+  font-size: 13.5px;
+  font-weight: 600;
+  color: var(--text-dim);
+}
+
+.live-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--up);
+  box-shadow: 0 0 0 3px rgba(52, 211, 153, 0.18);
+  animation: pulse 2s ease infinite;
+}
+
+@keyframes pulse {
+  50% {
+    box-shadow: 0 0 0 6px rgba(52, 211, 153, 0.08);
+  }
+}
+
+.updated-at {
+  opacity: 0.65;
+  font-weight: 500;
+}
+
+.refresh-btn {
+  margin-left: auto;
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  color: var(--text-dim);
+  border-radius: 8px;
+  padding: 6px 14px;
+  font-size: 13px;
+  font-weight: 600;
+  transition: all 0.15s ease;
+}
+
+.refresh-btn:hover {
+  color: var(--text);
+  border-color: var(--text-dim);
 }
 
 .news-card:hover {

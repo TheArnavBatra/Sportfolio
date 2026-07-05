@@ -5,7 +5,7 @@ export const SPORTS = [
   { id: 'baseball', label: 'Baseball', emoji: '⚾' },
   { id: 'tennis', label: 'Tennis', emoji: '🎾' },
   { id: 'cricket', label: 'Cricket', emoji: '🏏' },
-  { id: 'f1', label: 'Formula 1', emoji: '🏎️' },
+  { id: 'motorsport', label: 'Motorsport', emoji: '🏎️' },
   { id: 'hockey', label: 'Hockey', emoji: '🏒' },
   { id: 'golf', label: 'Golf', emoji: '⛳' },
   { id: 'mma', label: 'MMA', emoji: '🥊' },
