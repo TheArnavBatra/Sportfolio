@@ -1,4 +1,5 @@
 import { Link } from 'react-router-dom'
+import TodayGamesTile from '../components/TodayGamesTile.jsx'
 
 export default function Home() {
   return (
@@ -17,8 +18,8 @@ export default function Home() {
           <div className="choice-emoji">🏆</div>
           <h2>Sports</h2>
           <p>
-            Scores, trades, transfers and headlines from every league you care
-            about.
+            News or live scores — headlines, tables, brackets and champions
+            from every league you care about.
           </p>
           <span className="choice-cta">Enter the arena →</span>
         </Link>
@@ -32,9 +33,13 @@ export default function Home() {
           </p>
           <span className="choice-cta">See the markets →</span>
         </Link>
+
+        <TodayGamesTile />
       </div>
 
-      <footer className="home-footer">Choose your sports and topics inside — your picks are saved.</footer>
+      <footer className="home-footer">
+        Choose your sports and topics inside — your picks are saved.
+      </footer>
     </div>
   )
 }

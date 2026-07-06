@@ -11,6 +11,7 @@ export default function NewsCard({ article }) {
           src={article.image}
           alt=""
           loading="lazy"
+          onError={(e) => (e.currentTarget.style.display = 'none')}
         />
       )}
       <div className="news-body">

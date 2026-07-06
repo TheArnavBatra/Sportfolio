@@ -9,6 +9,9 @@ export const SPORTS = [
   { id: 'hockey', label: 'Hockey', emoji: '🏒' },
   { id: 'golf', label: 'Golf', emoji: '⛳' },
   { id: 'mma', label: 'MMA', emoji: '🥊' },
+  { id: 'rugby', label: 'Rugby', emoji: '🏉' },
+  { id: 'lacrosse', label: 'Lacrosse', emoji: '🥍' },
+  { id: 'volleyball', label: 'Volleyball', emoji: '🏐' },
 ]
 
 export const SPORTS_NEWS = [

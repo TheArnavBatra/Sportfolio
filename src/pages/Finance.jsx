@@ -2,6 +2,7 @@ import { useState } from 'react'
 import PageHeader from '../components/PageHeader.jsx'
 import FilterChips from '../components/FilterChips.jsx'
 import NewsCard from '../components/NewsCard.jsx'
+import SearchBar, { matchesSearch } from '../components/SearchBar.jsx'
 import { FINANCE_TOPICS, FINANCE_NEWS, TICKER_TAPE } from '../data/financeNews.js'
 
 const STORAGE_KEY = 'finsport.selectedTopics'
@@ -26,6 +27,7 @@ function TickerTape() {
 }
 
 export default function Finance() {
+  const [search, setSearch] = useState('')
   const [selected, setSelected] = useState(() => {
     try {
       return JSON.parse(localStorage.getItem(STORAGE_KEY)) ?? []
@@ -46,10 +48,11 @@ export default function Finance() {
         : [...selected, id],
     )
 
-  const visible =
+  const byTopic =
     selected.length === 0
       ? FINANCE_NEWS
       : FINANCE_NEWS.filter((a) => selected.includes(a.topic))
+  const visible = byTopic.filter((a) => matchesSearch(a, search))
 
   return (
     <div className="page">
@@ -64,6 +67,11 @@ export default function Finance() {
         selected={selected}
         onToggle={toggle}
         onClear={() => update([])}
+      />
+      <SearchBar
+        value={search}
+        onChange={setSearch}
+        placeholder="Search stocks, companies, topics…"
       />
       <div className="feed">
         {visible.length === 0 ? (
